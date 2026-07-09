@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Submit a Report — RideSafe Reports</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/navbar.css" />
+<link rel="stylesheet" href="css/cards.css" />
+<link rel="stylesheet" href="css/forms.css" />
+<link rel="stylesheet" href="css/search.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.4 5 5v6.2c0 5.1 3 8.9 7 10.4 4-1.5 7-5.3 7-10.4V5l-7-2.6Z" stroke="#F8FAFC" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="12" cy="11.2" r="2.1" fill="#2563EB"/>
+        </svg>
+      </span>
+      <span class="brand-word">RideSafe</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="search.html">Search Driver</a>
+      <a href="report.html" class="active">Submit Report</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="search.html" class="btn btn-outline btn-sm">Search Driver</a>
+      <button class="nav-burger" data-nav-burger aria-label="Open menu" aria-expanded="false">
+        <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section-tight">
+    <div class="container form-shell">
+      <span class="eyebrow">New report</span>
+      <h1 class="mt-8">Submit a report</h1>
+      <p class="mt-16">Give as much detail as you can. Reports help other riders make informed decisions — please keep your account factual.</p>
+
+      <div class="form-note-banner mt-32">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span><strong>Before you submit:</strong> all reports are published as user-submitted and have not been independently verified. False or malicious reports are prohibited and may be removed.</span>
+      </div>
+
+      <form id="report-form" class="form-card" novalidate>
+
+        <div class="form-grid">
+
+          <div class="field span-2" data-field="platform">
+            <label for="platform">Ride-hailing platform</label>
+            <select id="platform" name="platform" required>
+              <option value="">Select a platform</option>
+              <option value="Uber">Uber</option>
+              <option value="Bolt">Bolt</option>
+              <option value="inDrive">inDrive</option>
+              <option value="Yango">Yango</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="driverName">
+            <label for="driverName">Driver full name</label>
+            <input type="text" id="driverName" name="driverName" required />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="registrationNumber">
+            <label for="registrationNumber">Vehicle registration number</label>
+            <input type="text" id="registrationNumber" name="registrationNumber" required placeholder="e.g. CA 123-456" />
+            <span class="hint">Automatically converted to uppercase</span>
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="vehicleMake">
+            <label for="vehicleMake">Vehicle make</label>
+            <input type="text" id="vehicleMake" name="vehicleMake" required placeholder="e.g. Toyota" />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="vehicleModel">
+            <label for="vehicleModel">Vehicle model</label>
+            <input type="text" id="vehicleModel" name="vehicleModel" required placeholder="e.g. Corolla Quest" />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="vehicleColor">
+            <label for="vehicleColor">Vehicle color</label>
+            <input type="text" id="vehicleColor" name="vehicleColor" required placeholder="e.g. White" />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="incidentCategory">
+            <label for="incidentCategory">Incident category</label>
+            <select id="incidentCategory" name="incidentCategory" required>
+              <option value="">Select a category</option>
+              <option>Harassment</option>
+              <option>Dangerous Driving</option>
+              <option>Reckless Driving</option>
+              <option>Verbal Abuse</option>
+              <option>Threats</option>
+              <option>Fraud</option>
+              <option>Vehicle Condition</option>
+              <option>Sexual Misconduct</option>
+              <option>Phone Usage While Driving</option>
+              <option>Other</option>
+            </select>
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="location">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" required placeholder="e.g. Sandton, Johannesburg" />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="date">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field" data-field="time">
+            <label for="time">Time</label>
+            <input type="time" id="time" name="time" required />
+            <span class="field-error-msg"></span>
+          </div>
+
+          <div class="field span-2" data-field="description">
+            <label for="description">Incident description</label>
+            <textarea id="description" name="description" required minlength="100" maxlength="5000" placeholder="Describe what happened in as much detail as possible (minimum 100 characters)."></textarea>
+            <div class="flex" style="justify-content: space-between;">
+              <span class="field-error-msg"></span>
+              <span class="char-counter" id="char-counter">0 / 5000</span>
+            </div>
+          </div>
+
+          <div class="field span-2" data-field="images">
+            <label>Evidence photos <span class="hint">(optional, up to 5 images — JPG or PNG)</span></label>
+            <div class="upload-zone" id="upload-zone">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4 7 9M12 4l5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <p><strong>Click to upload</strong> or drag and drop images here</p>
+              <p class="hint">JPG or PNG, up to 5MB each</p>
+            </div>
+            <input type="file" id="image-input" accept="image/jpeg,image/png,image/jpg" multiple class="visually-hidden" />
+            <div class="preview-grid" id="preview-grid"></div>
+            <span class="field-error-msg"></span>
+          </div>
+
+        </div>
+
+        <label class="consent-row mt-24" data-field="consent">
+          <input type="checkbox" id="consent" name="consent" required />
+          <span>I confirm this report is truthful to the best of my knowledge.
+            <span class="field-error-msg" style="display:block;"></span>
+          </span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Submit Report</button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.4 5 5v6.2c0 5.1 3 8.9 7 10.4 4-1.5 7-5.3 7-10.4V5l-7-2.6Z" stroke="#F8FAFC" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="12" cy="11.2" r="2.1" fill="#2563EB"/>
+        </svg>
+      </span>
+      <span class="brand-word">RideSafe</span>
+    </a>
+      <nav class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="search.html">Search Driver</a>
+      </nav>
+    </div>
+    <p class="mt-16" style="font-size:12px;">All reports are submitted by users and have not been independently verified.</p>
+  </div>
+</footer>
+
+<script type="module">
+  import { initThemeToggle, initMobileNav, highlightActiveNavLink } from './js/ui.js';
+  initThemeToggle();
+  initMobileNav();
+  highlightActiveNavLink();
+</script>
+<script type="module" src="js/report.js"></script>
+</body>
+</html>

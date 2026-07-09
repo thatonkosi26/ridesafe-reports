@@ -1,0 +1,187 @@
+/* ============================================================
+   Cards
+   ============================================================ */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Generic surface card */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* AXION-style image tile card, used in "recent reports" preview */
+.tile-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  border: 1px solid var(--color-border);
+  background: var(--color-primary);
+}
+.tile-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  transition: transform var(--transition-base);
+}
+.tile-card:hover img { transform: scale(1.04); }
+.tile-card .tile-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,23,42,0) 30%, rgba(15,23,42,0.85) 100%);
+}
+.tile-card .tile-content {
+  position: absolute;
+  left: 18px; right: 18px; bottom: 16px;
+  color: #fff;
+}
+.tile-card .tile-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+.tile-card .tile-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* Report / driver result card */
+.report-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.report-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.driver-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+}
+.report-count-badge {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.report-count-badge.low {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.meta-row span { display: inline-flex; align-items: center; gap: 5px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.copy-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-text-faint);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.copy-btn:hover { color: var(--color-accent); background: var(--color-accent-light); }
+
+.report-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Verified-status banner */
+.unverified-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  background: var(--color-warning-light);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 25%, transparent);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+}
+.unverified-banner .icon { color: var(--color-warning); margin-top: 1px; }
+.unverified-banner strong { color: color-mix(in srgb, var(--color-warning) 70%, black); }
+
+/* Timeline entries on report-details */
+.timeline-item {
+  display: flex;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--color-danger);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.timeline-body { flex: 1; }
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.timeline-images {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.timeline-images img {
+  width: 84px; height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+/* Skeleton card placeholder */
+.skeleton-card { height: 190px; }
